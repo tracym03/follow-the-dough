@@ -111,11 +111,19 @@ const MEMBERS: Record<string, CouncilMemberMeta> = {
   'anaheim:carlos leon':        { party: 'D' },
 
   // ── Costa Mesa, CA ───────────────────────────────────────────────────────
-  'costamesa:john stephens':  { party: 'D' },
-  'costamesa:andrea marr':    { party: 'D' },
-  'costamesa:loren scott':    { party: 'R' },
-  'costamesa:jeffery harlan': { party: 'R' },
-  'costamesa:don harper':     { party: 'R' },
+  // Rebuilt 2026-11-14: the prior list had three names (Loren Scott, Jeffery Harlan, Don Harper) that are not on the council.
+  // Current council per the city/Wikipedia: Stephens (mayor), Chavez (mayor pro tem), Pettis, Buley, Gameros, Marr, Reynolds.
+  // Seats are nonpartisan; only Stephens and Marr kept the D carried from before — party not verified for the rest.
+  'costamesa:john stephens':   { party: 'D' },
+  'costamesa:andrea marr':     { party: 'D' },
+  'costamesa:manuel chavez':   {},
+  'costamesa:jeff pettis':     {},
+  'costamesa:mike buley':      {}, // led Loren Gameros ~53-55% for mayor on Nov 3 (unofficial)
+  'costamesa:loren gameros':   {},
+  'costamesa:arlis reynolds':  {},
+  // Nov 3 2026 winners (unofficial; take office after certification). District 3 (Morgan vs Stewart) was too close to call.
+  'costamesa:angely vallarta': {}, // D4
+  'costamesa:kelly brown':     {}, // D5
 
   // ── Los Angeles, CA (City Council — all 15 districts) ────────────────────
   'lacity:eunisses hernandez':        { party: 'D', url: 'https://council.lacity.gov/cd1' },
@@ -160,11 +168,17 @@ const MEMBERS: Record<string, CouncilMemberMeta> = {
   'sfgov:chyanne chen':     { party: 'D', url: 'https://www.sf.gov/department-district-11' },
 
   // ── Oakland, CA ──────────────────────────────────────────────────────────
-  'oakland:dan kalb':            { party: 'D' },
-  'oakland:treva reid':          { party: 'D' },
-  'oakland:noel gallo':          { party: 'D' },
-  'oakland:janani ramachandran': { party: 'D' },
-  'oakland:kevin jenkins':       { party: 'D' },
+  // Rebuilt 2026-11-14 per Ballotpedia + Oaklandside: Dan Kalb and Treva Reid both left in Jan 2025 (replaced by Zac Unger and Ken Houston).
+  // Nov 3 2026: incumbents Wang (D2), Ramachandran (D4, unopposed) and Jenkins (D6) won re-election (unofficial). Seats are nonpartisan;
+  // party kept only for members carried as D before — not verified for the newer members.
+  'oakland:rowena brown':        {}, // At-Large
+  'oakland:zac unger':           {}, // D1
+  'oakland:charlene wang':       {}, // D2 — re-elected Nov 3 2026
+  'oakland:carroll fife':        {}, // D3
+  'oakland:janani ramachandran': { party: 'D' }, // D4 — re-elected Nov 3 2026 (unopposed)
+  'oakland:noel gallo':          { party: 'D' }, // D5
+  'oakland:kevin jenkins':       { party: 'D' }, // D6 — re-elected Nov 3 2026
+  'oakland:ken houston':         {}, // D7
 
   // ── Sacramento, CA ───────────────────────────────────────────────────────
   // Full 8-district roster refreshed 2026-09-22 against cityofsacramento.gov —
@@ -207,7 +221,8 @@ const MEMBERS: Record<string, CouncilMemberMeta> = {
   'seattle:eddie lin':         { party: 'D' }, // D2 — won Nov 2025 special general, replacing Tammy Morales (resigned Jan 2025)
   'seattle:joy hollingsworth': { party: 'D' }, // D3 — Council President
   'seattle:maritza rivera':    { party: 'D' }, // D4
-  'seattle:debora juarez':     { party: 'D' }, // D5 — interim appointee (July 2025) replacing Cathy Moore; seat is on the Nov 3 2026 special-election ballot and Juarez is not running
+  'seattle:debora juarez':     { party: 'D' }, // D5 — interim appointee (July 2025); Nilu Jenks won the Nov 3 2026 special election and takes office once it's certified (late Nov), replacing Juarez
+  'seattle:nilu jenks':        {}, // D5 — won the Nov 3 2026 special election (~58% to Julie Kang's ~41% in early returns, unofficial); party preference not stated on Wikipedia
   'seattle:dan strauss':       { party: 'D' }, // D6
   'seattle:bob kettle':        { party: 'D' }, // D7
   'seattle:robert kettle':     { party: 'D' }, // D7 (alternate spelling)
@@ -229,7 +244,9 @@ const MEMBERS: Record<string, CouncilMemberMeta> = {
   'denver:chris hinds':              { party: 'D' },    // D10
   'denver:stacie gilmore':           { party: 'D' },    // D11
   'denver:serena gonzales-gutierrez': { party: 'D' },   // At-Large Seat A (Democratic per Wikipedia)
-  // At-Large Seat B is VACANT: Sarah Parady resigned Aug 5 2026 (health); special election Nov 3 2026.
+  // At-Large Seat B: Sarah Parady resigned Aug 5 2026 (health). Melissa Mejía won the Nov 3 special election by plurality (~29%, unofficial); she serves out the term ending July 2027, and the seat is on the spring 2027 ballot.
+  'denver:melissa mejia':            {},
+  'denver:melissa mejía':            {},
 
   // ── Austin, TX ───────────────────────────────────────────────────────────
   'austin:natasha harper-madison': { party: 'D' },

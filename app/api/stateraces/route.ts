@@ -18,11 +18,12 @@ const SENATE_STATES_2026 = [
 ];
 
 // ── Hardcoded known 2026 governor candidates ──────────────────────────────────
-// Updated as of Oct 21 2026 (monthly data check). FTM API is unreliable so this is our primary source.
+// Updated as of Nov 14 2026 (post-election check). FTM API is unreliable so this is our primary source.
 // financeUrl = state campaign finance database
 const KNOWN_GOV_CANDIDATES: Record<string, Array<{
   name: string; party: string; title?: string;
   raisedFmt?: string; financeUrl?: string; note?: string;
+  won?: boolean;   // true = winner of the Nov 3 2026 general election
   donorProfile?: string;
   topDonors?: Array<{ name: string; amount?: number; type: 'individual' | 'pac' | 'corp' | 'note'; note?: string }>;
   calAccessUrl?: string;
@@ -34,7 +35,8 @@ const KNOWN_GOV_CANDIDATES: Record<string, Array<{
     {
       name: 'Xavier Becerra', party: 'Democrat',
       title: 'Former U.S. Secretary of HHS / Former CA AG',
-      note: '🏆 Advances to November — 26.7% primary vote (final)',
+      note: '🏆 ELECTED Nov 3 — Democrats hold the seat (Newsom term-limited). Won the June primary with 26.7% despite being outspent 70-to-1 by Steyer.',
+      won: true,
       raisedFmt: '$2.9M',
       donorProfile: 'Backed by healthcare, labor, and 500+ Swalwell donors who switched after Swalwell dropped out. Won despite being outspent 70-to-1 by Steyer.',
       calAccessUrl: 'https://cal-access.sos.ca.gov/Campaign/Candidates/list.aspx?search=becerra',
@@ -49,7 +51,7 @@ const KNOWN_GOV_CANDIDATES: Record<string, Array<{
     {
       name: 'Steve Hilton', party: 'Republican',
       title: 'Former Fox News Host',
-      note: '🏆 Advances to November — 26.4% primary vote (final)',
+      note: 'Lost Nov 3 to Becerra — advanced from the June primary with 26.4%',
       raisedFmt: '$7.1M',
       donorProfile: 'Broad grassroots conservative base — 30,000+ small-dollar donors via his national TV & podcast profile. Significant out-of-state donations. Self-funded ~$200K.',
       calAccessUrl: 'https://cal-access.sos.ca.gov/Campaign/Candidates/list.aspx?search=hilton',
@@ -109,45 +111,45 @@ const KNOWN_GOV_CANDIDATES: Record<string, Array<{
     { name: 'Eric Swalwell',  party: 'Democrat', title: 'U.S. Representative (CA-14)',                    note: 'Dropped out' },
   ],
   TX: [
-    { name: 'Greg Abbott',     party: 'Republican', title: 'Incumbent Governor',                   note: 'Running for 4th term' },
-    { name: 'Gina Hinojosa',   party: 'Democrat',   title: 'State Representative',                 note: 'Democratic nominee' },
+    { name: 'Greg Abbott',     party: 'Republican', title: 'Incumbent Governor',                   note: 'Lost Nov 3 — was seeking a 4th term' },
+    { name: 'Gina Hinojosa',   party: 'Democrat',   title: 'State Representative',                 note: '🏆 ELECTED Nov 3 — defeated three-term Gov. Greg Abbott; flips the seat from Republican to Democratic', won: true },
   ],
   FL: [
     { name: 'Ron DeSantis',   party: 'Republican', title: 'Incumbent Governor',                    note: 'Term-limited — open race' },
-    { name: 'Byron Donalds',  party: 'Republican', title: 'U.S. Representative (FL-19)',           note: '🏆 Won Aug 18 GOP primary (~48%), Trump-endorsed — would be FL\'s first Black governor. Faces Jolly in November.' },
-    { name: 'David Jolly',    party: 'Democrat',   title: 'Former U.S. Representative',            note: '🏆 Democratic nominee — faces Donalds in November' },
+    { name: 'Byron Donalds',  party: 'Republican', title: 'U.S. Representative (FL-19)',           note: '🏆 ELECTED Nov 3 (AP call; narrow margin, roughly 1–2 points) — Trump-endorsed; Florida\'s first Black governor. Republicans hold the seat.', won: true },
+    { name: 'David Jolly',    party: 'Democrat',   title: 'Former U.S. Representative',            note: 'Lost Nov 3 — narrowly' },
     { name: 'Jay Collins',    party: 'Republican', title: 'Lt. Governor / Former Army Green Beret', note: 'Lost Aug 18 GOP primary to Donalds' },
     { name: 'Paul Renner',    party: 'Republican', title: 'Former FL House Speaker',               note: 'Lost Aug 18 GOP primary to Donalds' },
   ],
   NY: [
-    { name: 'Kathy Hochul',     party: 'Democrat',   title: 'Incumbent Governor',                  note: 'Democratic nominee — running for re-election' },
-    { name: 'Bruce Blakeman',   party: 'Republican', title: 'Nassau County Executive',             note: 'Republican nominee (Trump-endorsed)' },
+    { name: 'Kathy Hochul',     party: 'Democrat',   title: 'Incumbent Governor',                  note: '🏆 RE-ELECTED Nov 3 — defeated Blakeman by about 20 points', won: true },
+    { name: 'Bruce Blakeman',   party: 'Republican', title: 'Nassau County Executive',             note: 'Lost Nov 3 (Trump-endorsed)' },
   ],
   IL: [
-    { name: 'JB Pritzker', party: 'Democrat', title: 'Incumbent Governor', note: 'Democratic nominee — seeking a 3rd term' },
-    { name: 'Darren Bailey', party: 'Republican', title: 'Former State Senator', note: 'Republican nominee (also the 2022 nominee)' },
+    { name: 'JB Pritzker', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3 to a 3rd term', won: true },
+    { name: 'Darren Bailey', party: 'Republican', title: 'Former State Senator', note: 'Lost Nov 3 (also lost in 2022)' },
   ],
   PA: [
-    { name: 'Josh Shapiro', party: 'Democrat', title: 'Incumbent Governor', note: 'Democratic nominee — running for re-election' },
-    { name: 'Stacy Garrity', party: 'Republican', title: 'State Treasurer', note: 'Republican nominee' },
+    { name: 'Josh Shapiro', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3', won: true },
+    { name: 'Stacy Garrity', party: 'Republican', title: 'State Treasurer', note: 'Lost Nov 3' },
   ],
   OH: [
     { name: 'Mike DeWine',        party: 'Republican', title: 'Incumbent Governor',                         note: 'Term-limited — open race' },
-    { name: 'Vivek Ramaswamy',    party: 'Republican', title: 'Entrepreneur / Former Presidential Candidate', note: '🏆 Republican nominee — won May 5 primary' },
-    { name: 'Amy Acton',          party: 'Democrat',   title: 'Former Ohio Dept. of Health Director',        note: '🏆 Democratic nominee' },
+    { name: 'Vivek Ramaswamy',    party: 'Republican', title: 'Entrepreneur / Former Presidential Candidate', note: 'Lost Nov 3 to Acton' },
+    { name: 'Amy Acton',          party: 'Democrat',   title: 'Former Ohio Dept. of Health Director',        note: '🏆 ELECTED Nov 3 — defeated Ramaswamy; flips the seat from Republican to Democratic', won: true },
   ],
   GA: [
     // ── GENERAL ELECTION CONTESTANTS ──
-    { name: 'Rick Jackson',         party: 'Republican', title: 'Businessperson',                       note: '🏆 Republican nominee — won June 16 runoff' },
-    { name: 'Keisha Lance Bottoms', party: 'Democrat',   title: 'Former Mayor of Atlanta',              note: '🏆 Democratic nominee' },
+    { name: 'Rick Jackson',         party: 'Republican', title: 'Businessperson',                       note: 'Lost Nov 3 to Bottoms' },
+    { name: 'Keisha Lance Bottoms', party: 'Democrat',   title: 'Former Mayor of Atlanta',              note: '🏆 ELECTED Nov 3 — flips the seat from Republican to Democratic (Kemp was term-limited)', won: true },
     // ── DID NOT ADVANCE ──
     { name: 'Burt Jones',           party: 'Republican', title: 'Lt. Governor of Georgia',              note: 'Lost Republican primary runoff — June 16 (had Trump + Kemp endorsements)' },
     { name: 'Brian Kemp',           party: 'Republican', title: 'Incumbent Governor',                    note: 'Term-limited — open race' },
   ],
   MI: [
     { name: 'Gretchen Whitmer', party: 'Democrat',     title: 'Incumbent Governor',                      note: 'Term-limited — open race' },
-    { name: 'Jocelyn Benson',   party: 'Democrat',     title: 'Secretary of State',                      note: '🏆 Won Aug 4 Democratic primary — faces James in November' },
-    { name: 'John James',       party: 'Republican',   title: 'U.S. Representative (MI-10)',             note: '🏆 Won Aug 4 GOP primary (Trump-endorsed) — faces Benson in November' },
+    { name: 'Jocelyn Benson',   party: 'Democrat',     title: 'Secretary of State',                      note: '🏆 ELECTED Nov 3 — Democrats hold the seat', won: true },
+    { name: 'John James',       party: 'Republican',   title: 'U.S. Representative (MI-10)',             note: 'Lost Nov 3 to Benson (Trump-endorsed)' },
     { name: 'Chris Swanson',    party: 'Democrat',     title: 'Genesee County Sheriff',                  note: 'Lost Aug 4 Democratic primary to Benson' },
     { name: 'Perry Johnson',    party: 'Republican',   title: 'Businessman (Perry Johnson Registrars Inc.)', note: 'Lost Aug 4 GOP primary to James, despite outspending him' },
     { name: 'Mike Cox',         party: 'Republican',   title: 'Former Michigan Attorney General',        note: 'Dropped out — July 17, 2026 (endorsed John James)' },
@@ -155,146 +157,146 @@ const KNOWN_GOV_CANDIDATES: Record<string, Array<{
     { name: 'Mike Duggan',      party: 'Independent',  title: 'Former Mayor of Detroit',                 note: 'Dropped out — May 21, 2026' },
   ],
   AZ: [
-    { name: 'Katie Hobbs', party: 'Democrat', title: 'Incumbent Governor', note: 'Running for re-election — minimal primary opposition. Faces Biggs in November.' },
-    { name: 'Andy Biggs', party: 'Republican', title: 'U.S. Representative (AZ-5)', note: '🏆 Won July 22 GOP primary, Trump-endorsed — faces Hobbs in November' },
+    { name: 'Katie Hobbs', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3 — defeated Biggs by roughly 13 points', won: true },
+    { name: 'Andy Biggs', party: 'Republican', title: 'U.S. Representative (AZ-5)', note: 'Lost Nov 3 to Hobbs (Trump-endorsed)' },
     { name: 'David Schweikert', party: 'Republican', title: 'U.S. Representative (AZ-1)', note: 'Lost July 22 GOP primary to Biggs' },
     { name: 'Karrin Taylor Robson', party: 'Republican', title: 'Business Executive / Former AZ Board of Regents', note: 'Dropped out — Feb 2026, citing concerns about a combative primary (Trump had endorsed her earlier, then also endorsed Biggs)' },
     { name: 'Kari Lake', party: 'Republican', note: 'Not running — announced (Aug 2026) she will not seek office again' },
   ],
   CO: [
     { name: 'Jared Polis', party: 'Democrat', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Phil Weiser', party: 'Democrat', title: 'Attorney General', note: '🏆 Won June 30 Dem primary over U.S. Sen. Michael Bennet (55–45) — heavy favorite in November' },
-    { name: 'Victor Marx', party: 'Republican', title: 'Ministry leader', note: '🏆 Republican nominee — campaign mired in controversy over dubious claims' },
-    { name: 'Greg Lopez', party: 'Independent', note: 'Independent candidate' },
+    { name: 'Phil Weiser', party: 'Democrat', title: 'Attorney General', note: '🏆 ELECTED Nov 3 — Democrats hold the seat', won: true },
+    { name: 'Victor Marx', party: 'Republican', title: 'Ministry leader', note: 'Lost Nov 3 to Weiser' },
+    { name: 'Greg Lopez', party: 'Independent', note: 'Independent — lost Nov 3' },
   ],
   MN: [
     { name: 'Tim Walz', party: 'Democrat', title: 'Incumbent Governor', note: 'Withdrew from re-election in Jan 2026 amid a fraud scandal in state-funded social services' },
-    { name: 'Amy Klobuchar', party: 'Democrat', title: 'U.S. Senator', note: '🏆 Democratic nominee (89.7% in Aug 11 primary) — would be Minnesota\'s first female governor' },
-    { name: 'Lisa Demuth', party: 'Republican', title: 'Speaker of the Minnesota House', note: '🏆 Republican nominee — beat Trump-endorsed Mike Lindell (43.4%) in Aug 11 primary' },
+    { name: 'Amy Klobuchar', party: 'Democrat', title: 'U.S. Senator', note: '🏆 ELECTED Nov 3 — Minnesota\'s first female governor; DFL hold', won: true },
+    { name: 'Lisa Demuth', party: 'Republican', title: 'Speaker of the Minnesota House', note: 'Lost Nov 3 to Klobuchar' },
   ],
   WI: [
     // Tony Evers is term-limited / retiring — open race. Primary was August 11, 2026.
     { name: 'Tony Evers',      party: 'Democrat',   title: 'Incumbent Governor',                   note: 'Retiring — open race' },
-    { name: 'David Crowley',   party: 'Democrat',   title: 'Milwaukee County Executive',           note: '🏆 Won Aug 11 Dem primary — photo finish, 39.8% to Hong\'s 39.4%. Faces Tiffany in November.' },
+    { name: 'David Crowley',   party: 'Democrat',   title: 'Milwaukee County Executive',           note: '🏆 ELECTED Nov 3 — Democrats hold the seat (Evers retired)', won: true },
     { name: 'Francesca Hong',  party: 'Democrat',   title: 'State Representative',                 note: 'Lost Aug 11 Dem primary to Crowley by <4,000 votes (39.4%)' },
     { name: 'Kelda Roys',      party: 'Democrat',   title: 'State Senator',                        note: 'Lost Aug 11 Dem primary — 7.5%' },
     { name: 'Joel Brennan',    party: 'Democrat',   title: 'Former Sec. of Administration under Evers', note: 'Lost Aug 11 Dem primary — 4.7%' },
     { name: 'Sara Rodriguez',  party: 'Democrat',   title: 'Lt. Governor',                         note: 'Dropped out before Aug 11 primary' },
     { name: 'Mandela Barnes',  party: 'Democrat',   title: 'Former Lt. Governor',                  note: 'Dropped out — July 30, 2026, amid misconduct allegations investigation' },
-    { name: 'Tom Tiffany',     party: 'Republican', title: 'U.S. Representative (WI-07)',          note: '🏆 Won Aug 11 GOP primary — 96.2% over Manske. $8M raised. Faces Crowley in November.' },
+    { name: 'Tom Tiffany',     party: 'Republican', title: 'U.S. Representative (WI-07)',          note: 'Lost Nov 3 to Crowley' },
     { name: 'Andrew Manske',   party: 'Republican', title: 'Republican candidate',                 note: 'Lost Aug 11 GOP primary — 3.8%' },
   ],
   NV: [
-    { name: 'Joe Lombardo', party: 'Republican', title: 'Incumbent Governor', note: '🏆 Republican nominee (91% in June 9 primary) — seeking a 2nd term' },
-    { name: 'Aaron Ford', party: 'Democrat', title: 'Attorney General', note: '🏆 Democratic nominee (63.8% over Alexis Hill) — one of the most competitive races in the country' },
+    { name: 'Joe Lombardo', party: 'Republican', title: 'Incumbent Governor', note: 'Lost Nov 3 — incumbent defeated by Aaron Ford' },
+    { name: 'Aaron Ford', party: 'Democrat', title: 'Attorney General', note: '🏆 ELECTED Nov 3 — unseated Gov. Joe Lombardo, 51.5% to 44.2%; flips the seat from Republican to Democratic', won: true },
   ],
   OR: [
-    { name: 'Tina Kotek', party: 'Democrat', title: 'Incumbent Governor', note: 'Democratic nominee — running for re-election' },
-    { name: 'Christine Drazan', party: 'Republican', title: 'House Minority Leader', note: 'Republican nominee' },
+    { name: 'Tina Kotek', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3', won: true },
+    { name: 'Christine Drazan', party: 'Republican', title: 'House Minority Leader', note: 'Lost Nov 3 to Kotek' },
   ],
   NH: [
-    { name: 'Kelly Ayotte', party: 'Republican', title: 'Incumbent Governor', note: '🏆 Won Sept 8 GOP primary (91.7%) — faces Warmington in November' },
-    { name: 'Cinde Warmington', party: 'Democrat', title: 'Executive Councilor', note: '🏆 Democratic nominee, unopposed — faces Ayotte in November' },
+    { name: 'Kelly Ayotte', party: 'Republican', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3 — defeated Warmington', won: true },
+    { name: 'Cinde Warmington', party: 'Democrat', title: 'Executive Councilor', note: 'Lost Nov 3 to Ayotte' },
   ],
   VT: [
-    { name: 'Phil Scott', party: 'Republican', title: 'Incumbent Governor', note: 'Unopposed in Aug 11 GOP primary — seeking a 6th term, faces Janoo in November' },
-    { name: 'Amanda Janoo', party: 'Democrat', title: 'Economist', note: '🏆 Won Aug 11 Dem primary — faces Scott in November' },
+    { name: 'Phil Scott', party: 'Republican', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3 to a 6th two-year term', won: true },
+    { name: 'Amanda Janoo', party: 'Democrat', title: 'Economist', note: 'Lost Nov 3 to Scott' },
   ],
   RI: [
-    { name: 'Helena Foulkes', party: 'Democrat', title: 'Former CVS Health executive', note: '🏆 Defeated Gov. McKee in the Sept 9 Dem primary (63%, carried every city and town) — heavy favorite in November' },
+    { name: 'Helena Foulkes', party: 'Democrat', title: 'Former CVS Health executive', note: '🏆 ELECTED Nov 3 — Democrats hold the seat after she defeated Gov. McKee in the Sept primary', won: true },
     { name: 'Dan McKee', party: 'Democrat', title: 'Incumbent Governor', note: 'Lost Sept 9 Dem primary — first governor in 8 years to lose a primary (63% disapproved of his handling of the Washington Bridge)' },
-    { name: 'Aaron Guckian', party: 'Republican', note: '🏆 Republican nominee' },
-    { name: 'Ken Block', party: 'Independent', note: 'Independent candidate' },
+    { name: 'Aaron Guckian', party: 'Republican', note: 'Republican — lost Nov 3' },
+    { name: 'Ken Block', party: 'Independent', note: 'Independent — finished second in a distant race, lost Nov 3' },
   ],
   MD: [
-    { name: 'Wes Moore', party: 'Democrat', title: 'Incumbent Governor', note: 'Democratic nominee — running for re-election' },
-    { name: 'Dan Cox', party: 'Republican', title: 'Former State Delegate', note: 'Republican nominee (also the 2022 nominee)' },
+    { name: 'Wes Moore', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3', won: true },
+    { name: 'Dan Cox', party: 'Republican', title: 'Former State Delegate', note: 'Lost Nov 3 (also lost in 2022)' },
   ],
   MA: [
-    { name: 'Maura Healey', party: 'Democrat', title: 'Incumbent Governor', note: 'Democratic nominee (unopposed) — running for re-election' },
-    { name: 'Mike Minogue', party: 'Republican', title: 'Former medical-device CEO', note: '🏆 Won Sept 1 GOP primary (75%+ over Brian Shortsleeve)' },
+    { name: 'Maura Healey', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3', won: true },
+    { name: 'Mike Minogue', party: 'Republican', title: 'Former medical-device CEO', note: 'Lost Nov 3 to Healey' },
   ],
   CT: [
     // Correction: CT governor has no term limit — Lamont ran for a 3rd term.
-    { name: 'Ned Lamont', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 Won Aug 11 Dem primary over Josh Elliott (2-to-1 margin) — running for 3rd term, faces Fazio in November' },
-    { name: 'Ryan Fazio', party: 'Republican', title: 'State Senator', note: '🏆 Won Aug 11 GOP primary — faces Lamont in November' },
+    { name: 'Ned Lamont', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3 to a 3rd term', won: true },
+    { name: 'Ryan Fazio', party: 'Republican', title: 'State Senator', note: 'Lost Nov 3 to Lamont' },
   ],
   NM: [
     { name: 'Michelle Lujan Grisham', party: 'Democrat', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Deb Haaland', party: 'Democrat', title: 'Former U.S. Secretary of the Interior', note: '🏆 Democratic nominee' },
-    { name: 'Gregg Hull', party: 'Republican', title: 'Mayor of Rio Rancho', note: '🏆 Republican nominee' },
+    { name: 'Deb Haaland', party: 'Democrat', title: 'Former U.S. Secretary of the Interior', note: '🏆 ELECTED Nov 3 — Democrats hold the seat (Lujan Grisham term-limited)', won: true },
+    { name: 'Gregg Hull', party: 'Republican', title: 'Mayor of Rio Rancho', note: 'Lost Nov 3 to Haaland' },
   ],
   KS: [
     { name: 'Laura Kelly', party: 'Democrat', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Cindy Holscher', party: 'Democrat', title: 'State Senator', note: '🏆 Democratic nominee' },
-    { name: 'Ty Masterson', party: 'Republican', title: 'Kansas Senate President', note: '🏆 Republican nominee' },
+    { name: 'Cindy Holscher', party: 'Democrat', title: 'State Senator', note: '🏆 ELECTED Nov 3 — won by less than 1 point; AP called it and Masterson conceded. Democrats hold the seat. Certification was still pending when this was updated.', won: true },
+    { name: 'Ty Masterson', party: 'Republican', title: 'Kansas Senate President', note: 'Lost Nov 3 by less than 1 point — conceded after a close-race audit was triggered' },
   ],
   IA: [
     { name: 'Kim Reynolds', party: 'Republican', title: 'Incumbent Governor', note: 'Not seeking re-election — open race' },
-    { name: 'Rob Sand', party: 'Democrat', title: 'State Auditor', note: '🏆 Democratic nominee' },
-    { name: 'Zach Lahn', party: 'Republican', note: '🏆 Republican nominee' },
+    { name: 'Rob Sand', party: 'Democrat', title: 'State Auditor', note: '🏆 ELECTED Nov 3 — flips the seat from Republican to Democratic (Reynolds did not run)', won: true },
+    { name: 'Zach Lahn', party: 'Republican', note: 'Lost Nov 3 to Sand' },
   ],
   ME: [
     { name: 'Janet Mills', party: 'Democrat', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Hannah Pingree', party: 'Democrat', title: 'Former Maine House Majority Leader', note: '🏆 Won June 9 Dem primary via ranked-choice (56% to Nirav Shah\'s 44% in the final round)' },
-    { name: 'Bobby Charles', party: 'Republican', note: '🏆 Won June 9 GOP primary (60% over Benjamin Midgley)' },
-    { name: 'Rick Bennett', party: 'Independent', note: 'Independent candidate on the November ballot' },
+    { name: 'Hannah Pingree', party: 'Democrat', title: 'Former Maine House Majority Leader', note: '🏆 ELECTED Nov 3 — Democrats hold the seat (Mills term-limited)', won: true },
+    { name: 'Bobby Charles', party: 'Republican', note: 'Lost Nov 3 to Pingree' },
+    { name: 'Rick Bennett', party: 'Independent', note: 'Independent — lost Nov 3' },
   ],
   AL: [
     { name: 'Kay Ivey', party: 'Republican', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Tommy Tuberville', party: 'Republican', title: 'U.S. Senator', note: '🏆 Republican nominee' },
-    { name: 'Doug Jones', party: 'Democrat', title: 'Former U.S. Senator', note: '🏆 Democratic nominee' },
+    { name: 'Tommy Tuberville', party: 'Republican', title: 'U.S. Senator', note: '🏆 ELECTED Nov 3 — Republicans hold the seat (Ivey term-limited)', won: true },
+    { name: 'Doug Jones', party: 'Democrat', title: 'Former U.S. Senator', note: 'Lost Nov 3 to Tuberville' },
   ],
   AR: [
-    { name: 'Sarah Huckabee Sanders', party: 'Republican', title: 'Incumbent Governor', note: 'Republican nominee — running for re-election' },
-    { name: 'Fred Love', party: 'Democrat', title: 'State Senator', note: 'Democratic nominee' },
+    { name: 'Sarah Huckabee Sanders', party: 'Republican', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3', won: true },
+    { name: 'Fred Love', party: 'Democrat', title: 'State Senator', note: 'Lost Nov 3 to Sanders' },
   ],
   TN: [
     { name: 'Bill Lee', party: 'Republican', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Marsha Blackburn', party: 'Republican', title: 'U.S. Senator', note: '🏆 Won Aug 6 GOP primary — faces Green in November' },
-    { name: 'Jerri Green', party: 'Democrat', title: 'Attorney / First-time candidate', note: '🏆 Won Aug 6 Dem primary (69%) — first woman nominated for governor by TN Democrats. Faces Blackburn in November.' },
+    { name: 'Marsha Blackburn', party: 'Republican', title: 'U.S. Senator', note: '🏆 ELECTED Nov 3 — won by about 2.5 points, the closest TN governor race in decades; first woman elected governor of Tennessee. Takes office Jan 16, 2027.', won: true },
+    { name: 'Jerri Green', party: 'Democrat', title: 'Attorney / First-time candidate', note: 'Lost Nov 3 to Blackburn' },
   ],
   OK: [
     { name: 'Kevin Stitt', party: 'Republican', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Mike Mazzei', party: 'Republican', title: 'Former State Senator', note: '🏆 Republican nominee' },
-    { name: 'Cyndi Munson', party: 'Democrat', title: 'State Representative', note: '🏆 Democratic nominee' },
+    { name: 'Mike Mazzei', party: 'Republican', title: 'Former State Senator', note: '🏆 ELECTED Nov 3 — Republicans hold the seat (Stitt term-limited)', won: true },
+    { name: 'Cyndi Munson', party: 'Democrat', title: 'State Representative', note: 'Lost Nov 3 to Mazzei' },
   ],
   SC: [
     { name: 'Henry McMaster', party: 'Republican', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Alan Wilson', party: 'Republican', title: 'Attorney General', note: '🏆 Won June 23 GOP runoff (68.6%) over Trump-endorsed Lt. Gov. Pamela Evette — Trump ended up backing both' },
-    { name: 'Jermaine Johnson', party: 'Democrat', title: 'State Representative', note: '🏆 Won June 9 Dem primary (59.7%) over Billy Webster' },
+    { name: 'Alan Wilson', party: 'Republican', title: 'Attorney General', note: '🏆 ELECTED Nov 3 — Republicans hold the seat (McMaster term-limited)', won: true },
+    { name: 'Jermaine Johnson', party: 'Democrat', title: 'State Representative', note: 'Lost Nov 3 to Wilson' },
   ],
   SD: [
     // Correction: the prior entry "Tony Gosch" was wrong — Noem's successor is Lt. Gov. Larry Rhoden.
-    { name: 'Larry Rhoden', party: 'Republican', title: 'Incumbent Governor (succeeded Noem, who resigned to become U.S. Secretary of Homeland Security)', note: '🏆 Won July 28 GOP runoff over Toby Doeden — leads Ahlers 56–36 in an Oct poll' },
-    { name: 'Dan Ahlers', party: 'Democrat', title: 'Former State Senator', note: '🏆 Democratic nominee' },
+    { name: 'Larry Rhoden', party: 'Republican', title: 'Incumbent Governor (succeeded Noem, who resigned to become U.S. Secretary of Homeland Security)', note: '🏆 ELECTED Nov 3 to a full term (he took over when Noem left for DHS)', won: true },
+    { name: 'Dan Ahlers', party: 'Democrat', title: 'Former State Senator', note: 'Lost Nov 3 to Rhoden' },
   ],
   WY: [
     { name: 'Mark Gordon', party: 'Republican', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Eric Barlow', party: 'Republican', title: 'State Senator', note: '🏆 Won Aug 18 GOP primary — upset Trump-endorsed Degenfelder' },
+    { name: 'Eric Barlow', party: 'Republican', title: 'State Senator', note: '🏆 ELECTED Nov 3 — Republicans hold the seat (Gordon term-limited)', won: true },
     { name: 'Megan Degenfelder', party: 'Republican', title: 'State Superintendent of Public Instruction', note: 'Lost Aug 18 GOP primary despite Trump endorsement' },
-    { name: 'Ken Casner', party: 'Democrat', note: '🏆 Democratic nominee' },
+    { name: 'Ken Casner', party: 'Democrat', note: 'Lost Nov 3 to Barlow' },
   ],
   ID: [
-    { name: 'Brad Little', party: 'Republican', title: 'Incumbent Governor', note: 'Republican nominee — running for re-election' },
-    { name: 'Terri Pickens Manweiler', party: 'Democrat', note: 'Democratic nominee' },
+    { name: 'Brad Little', party: 'Republican', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3', won: true },
+    { name: 'Terri Pickens Manweiler', party: 'Democrat', note: 'Lost Nov 3 to Little' },
   ],
   HI: [
-    { name: 'Josh Green', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 Won Aug 8 Dem primary with 89%+ — faces Cordery in November' },
-    { name: 'Gary Cordery', party: 'Republican', note: '🏆 Won Aug 8 GOP primary — faces Green in November' },
+    { name: 'Josh Green', party: 'Democrat', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3', won: true },
+    { name: 'Gary Cordery', party: 'Republican', note: 'Lost Nov 3 to Green' },
   ],
   AK: [
     // Dunleavy is term-limited. Top-4 nonpartisan primary (Aug 18) feeds a ranked-choice Nov. general.
-    { name: 'Jonathan Kreiss-Tomkins', party: 'Democrat', title: 'Former State Representative', note: '🏆 Led the Aug 18 top-4 primary (21.7%) — on the Nov. ranked-choice ballot' },
-    { name: 'Bernadette Wilson', party: 'Republican', note: 'Advanced from the Aug 18 primary (3rd, 10.5%) — on the Nov. ranked-choice ballot' },
-    { name: 'Dave Bronson', party: 'Republican', title: 'Former Mayor of Anchorage', note: 'Advanced from the Aug 18 primary (4th, 8.4%) — on the Nov. ranked-choice ballot' },
-    { name: 'Treg Taylor', party: 'Republican', note: 'Finished 5th in the primary (7.5%) but took Begich\'s spot on the Nov. ballot after Begich withdrew' },
+    { name: 'Jonathan Kreiss-Tomkins', party: 'Democrat', title: 'Former State Representative', note: '🏆 ELECTED Nov 3 — won outright with a majority of first-choice votes, so no ranked-choice runoff was needed; flips the seat from Republican to Democratic (Dunleavy term-limited). Results unofficial until certified.', won: true },
+    { name: 'Bernadette Wilson', party: 'Republican', note: 'Lost Nov 3 — finished second' },
+    { name: 'Dave Bronson', party: 'Republican', title: 'Former Mayor of Anchorage', note: 'Lost Nov 3 — finished third' },
+    { name: 'Treg Taylor', party: 'Republican', note: 'Lost Nov 3 (took Begich\'s spot on the ballot after Begich withdrew)' },
     { name: 'Tom Begich', party: 'Democrat', title: 'Former State Senator', note: 'Finished 2nd in the Aug 18 primary (20.1%), then withdrew from the race' },
     { name: 'Mike Dunleavy', party: 'Republican', title: 'Incumbent Governor', note: 'Term-limited — not on the ballot' },
   ],
   NE: [
-    { name: 'Jim Pillen', party: 'Republican', title: 'Incumbent Governor', note: 'Republican nominee — running for re-election' },
-    { name: 'Lynne Walz', party: 'Democrat', note: 'Democratic nominee' },
+    { name: 'Jim Pillen', party: 'Republican', title: 'Incumbent Governor', note: '🏆 RE-ELECTED Nov 3', won: true },
+    { name: 'Lynne Walz', party: 'Democrat', note: 'Lost Nov 3 to Pillen' },
   ],
 };
 
@@ -340,11 +342,12 @@ const getStateRaces = unstable_cache(
     const knownCandidates = KNOWN_GOV_CANDIDATES[state] || [];
     const financeDb = STATE_FINANCE_URLS[state] || null;
 
+    // Winners first; Array.sort is stable, so the rest keep their listed order.
     const govCandidates = knownCandidates.map(c => ({
       ...c,
       raised: 0,
       raisedFmt: c.raisedFmt || null,
-    }));
+    })).sort((a, b) => Number(!!b.won) - Number(!!a.won));
 
     const govSource = knownCandidates.length > 0 ? 'Known Announced Candidates' : '';
 
@@ -356,10 +359,10 @@ const getStateRaces = unstable_cache(
       govCandidates,
       govSource,
       financeDb,
-      dataNote: 'All 2026 governor nominees are set as of Oct 21 2026; the general election is Nov 3. Biggest turnover since 2010: RI Gov. McKee lost his primary (Foulkes), MN Gov. Walz withdrew in January (Klobuchar is the nominee), and 18 states have open races with no incumbent seeking re-election. Fundraising from Cal-Access, CalMatters & NPR (through Sept 2026).',
+      dataNote: 'Nov 3 2026 results: Democrats won 24 of the 36 governor races, flipping six seats from Republicans (Alaska, Georgia, Iowa, Nevada, Ohio, Texas) and losing none; Republicans won 12. Kansas was decided by under 1 point (AP call, Masterson conceded), and Florida and Tennessee were within about 2.5 points. Results are unofficial until each state certifies. Winners take office in January 2027.',
     };
   },
-  ['stateraces-2026-v17'],
+  ['stateraces-2026-v18'],
   { revalidate: 3600 * 24 } // 24 hours — static data doesn't need frequent refresh
 );
 

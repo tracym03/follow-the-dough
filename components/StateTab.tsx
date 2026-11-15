@@ -328,9 +328,16 @@ export default function StateTab({ zip, state, stateName }: { zip: string; state
         ) : (
           <FlowCard
             title={`${stateName} Governor · 2026`}
-            sub={govData.govCandidates?.some((c: any) =>
-              c.title?.includes('Incumbent') && !/term-limited|retiring|not seeking|withdrew|lost|not on the ballot/i.test(c.note ?? '')
-            ) ? 'Incumbent running' : 'Open race'}
+            sub={(() => {
+              const winner = govData.govCandidates?.find((c: any) => c.won);
+              if (winner) {
+                const p = winner.party?.startsWith('Dem') ? 'D' : winner.party?.startsWith('Rep') ? 'R' : (winner.party?.[0] ?? '');
+                return `🏆 ${winner.name} (${p}) won Nov 3`;
+              }
+              return govData.govCandidates?.some((c: any) =>
+                c.title?.includes('Incumbent') && !/term-limited|retiring|not seeking|withdrew|lost|not on the ballot/i.test(c.note ?? '')
+              ) ? 'Incumbent running' : 'Open race';
+            })()}
             icon="🏛️"
             accentColor="#2d6a4f"
             defaultOpen={true}
@@ -338,7 +345,7 @@ export default function StateTab({ zip, state, stateName }: { zip: string; state
             <div className="px-4 py-3">
               {govData.govCandidates?.length > 0 ? (
                 <>
-                  <div className="text-[11px] tracking-[3px] uppercase text-mid mb-3">🗳️ Known 2026 Candidates</div>
+                  <div className="text-[11px] tracking-[3px] uppercase text-mid mb-3">{govData.govCandidates.some((c: any) => c.won) ? '🏆 Nov 3, 2026 Results' : '🗳️ Known 2026 Candidates'}</div>
                   {govData.govCandidates.map((c: any, i: number) => {
                     const droppedOut = c.note === 'Dropped out';
                     const hasDonorData = !droppedOut && (c.donorProfile || c.topDonors?.length > 0 || c.calAccessUrl);
@@ -350,7 +357,7 @@ export default function StateTab({ zip, state, stateName }: { zip: string; state
                         onClick={() => hasDonorData && setExpandedGovIdx(isExpanded ? null : i)}
                       >
                         <div className="min-w-0">
-                          <div className={`text-[15px] font-bold ${droppedOut ? 'line-through text-mid' : 'text-ink'}`}>{c.name}</div>
+                          <div className={`text-[15px] font-bold ${droppedOut ? 'line-through text-mid' : c.won ? 'text-ftdgreen' : 'text-ink'}`}>{c.name}</div>
                           {c.title && <div className="text-[12px] text-mid mt-0.5">{c.title}</div>}
                           {c.raisedFmt && !droppedOut && (
                             <div className="text-[12px] font-display text-amber mt-1">
@@ -358,7 +365,7 @@ export default function StateTab({ zip, state, stateName }: { zip: string; state
                             </div>
                           )}
                         </div>
-                        <div className="flex flex-col items-end gap-1 shrink-0">
+                        <div className="flex flex-col items-end gap-1 max-w-[58%]">
                           {c.party && (
                             <span className={`text-[11px] tracking-widest uppercase px-2 py-0.5 rounded-full
                               ${c.party.includes('Dem') ? 'bg-blue-100 text-ftdblue' :
@@ -367,7 +374,7 @@ export default function StateTab({ zip, state, stateName }: { zip: string; state
                               {c.party}
                             </span>
                           )}
-                          {c.note && <span className={`text-[11px] italic ${droppedOut ? 'text-ftdred' : 'text-amber'}`}>{c.note}</span>}
+                          {c.note && <span className={`text-[11px] italic text-right ${droppedOut ? 'text-ftdred' : 'text-amber'}`}>{c.note}</span>}
                           {hasDonorData && (
                             <span className="text-[10px] text-mid font-mono">{isExpanded ? '▲ hide' : '▼ who funds them?'}</span>
                           )}
@@ -418,13 +425,13 @@ export default function StateTab({ zip, state, stateName }: { zip: string; state
         {govData?.hasSenateRace && (
           <div className="bg-lb border border-amber/40 px-4 py-3 mb-3 text-[13px] text-brown">
             <strong className="font-display text-[15px] tracking-wider block mb-1">
-              📋 {stateName} has a U.S. Senate seat up in 2026
+              📋 {stateName} held a U.S. Senate election on Nov 3, 2026
             </strong>
-            <p className="text-mid mb-2">Senate candidates appear in the Federal tab once they register with the FEC.</p>
+            <p className="text-mid mb-2">Candidate fundraising filings are on FEC.gov.</p>
             <a href={`https://www.fec.gov/data/candidates/?state=${state}&office=S&election_year=2026`}
               target="_blank" rel="noopener noreferrer"
               className="text-[12px] tracking-widest uppercase text-amber border-b border-dashed border-amber">
-              ↗ All registered {stateName} Senate candidates on FEC.gov
+              ↗ All {stateName} 2026 Senate candidates on FEC.gov
             </a>
           </div>
         )}
