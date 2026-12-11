@@ -111,46 +111,49 @@ const MEMBERS: Record<string, CouncilMemberMeta> = {
   'anaheim:carlos leon':        { party: 'D' },
 
   // ── Costa Mesa, CA ───────────────────────────────────────────────────────
-  // Rebuilt 2026-11-14: the prior list had three names (Loren Scott, Jeffery Harlan, Don Harper) that are not on the council.
-  // Current council per the city/Wikipedia: Stephens (mayor), Chavez (mayor pro tem), Pettis, Buley, Gameros, Marr, Reynolds.
-  // Seats are nonpartisan; only Stephens and Marr kept the D carried from before — party not verified for the rest.
-  'costamesa:john stephens':   { party: 'D' },
-  'costamesa:andrea marr':     { party: 'D' },
-  'costamesa:manuel chavez':   {},
-  'costamesa:jeff pettis':     {},
-  'costamesa:mike buley':      {}, // led Loren Gameros ~53-55% for mayor on Nov 3 (unofficial)
-  'costamesa:loren gameros':   {},
-  'costamesa:arlis reynolds':  {},
-  // Nov 3 2026 winners (unofficial; take office after certification). District 3 (Morgan vs Stewart) was too close to call.
+  // Roster after the Dec 8 2026 swearing-in, per the city's news site: Mayor Mike Buley; D1 Ralph Taboada (appointed to replace Buley);
+  // D2 Loren Gameros (mayor pro tem); D3 Cara Stewart; D4 Angely Andrade Vallarta; D5 Kelly Brown; D6 Jeff Pettis.
+  // Stephens, Marr, Chavez and Reynolds termed out. D3 was decided by ~35 votes (Stewart over Daniel Morgan). Seats are nonpartisan;
+  // party not verified for any member, so no badges.
+  'costamesa:mike buley':      {}, // Mayor
+  'costamesa:ralph taboada':   {}, // D1 (appointed Dec 8 2026)
+  'costamesa:loren gameros':   {}, // D2, Mayor Pro Tem
+  'costamesa:cara stewart':    {}, // D3
   'costamesa:angely vallarta': {}, // D4
+  'costamesa:angely andrade vallarta': {}, // D4 (full name)
   'costamesa:kelly brown':     {}, // D5
+  'costamesa:jeff pettis':     {}, // D6
 
   // ── Los Angeles, CA (City Council — all 15 districts) ────────────────────
   'lacity:eunisses hernandez':        { party: 'D', url: 'https://council.lacity.gov/cd1' },
-  'lacity:paul krekorian':            { party: 'D', url: 'https://council.lacity.gov/cd2' },
-  'lacity:bob blumenfield':           { party: 'D', url: 'https://council.lacity.gov/cd3' },
+  'lacity:adrin nazarian':            { party: 'D', url: 'https://council.lacity.gov/cd2' }, // D2 since Dec 2024 (replaced termed-out Paul Krekorian)
+  'lacity:bob blumenfield':           { party: 'D', url: 'https://council.lacity.gov/cd3' }, // term-limited; leaves Dec 2026
+  'lacity:barri worth girvan':        { url: 'https://council.lacity.gov/cd3' }, // D3 — won the Nov 3 2026 runoff 51.8–48.2 (unofficial, per Wikipedia); takes office Dec 2026
   'lacity:nithya raman':              { party: 'D', url: 'https://council.lacity.gov/cd4' },
   'lacity:katy young yaroslavsky':    { party: 'D', url: 'https://council.lacity.gov/cd5' },
   'lacity:imelda padilla':            { party: 'D', url: 'https://council.lacity.gov/cd6' },
   'lacity:monica rodriguez':          { party: 'D', url: 'https://council.lacity.gov/cd7' },
   'lacity:marqueece harris-dawson':   { party: 'D', url: 'https://council.lacity.gov/cd8' },
-  'lacity:curren price':              { party: 'D', url: 'https://council.lacity.gov/cd9' },
+  'lacity:curren price':              { party: 'D', url: 'https://council.lacity.gov/cd9' }, // term-limited; the Nov 3 2026 D9 runoff (Jose Ugarte vs Estuardo Mazariegos) was decided by ~66 votes — winner not added until the canvass is final
   'lacity:heather hutt':              { party: 'D', url: 'https://council.lacity.gov/cd10' },
   'lacity:traci park':                { party: 'D', url: 'https://council.lacity.gov/cd11' },
   'lacity:john lee':                  { party: 'R', url: 'https://council.lacity.gov/cd12' },
   'lacity:hugo soto-martinez':        { party: 'D', url: 'https://council.lacity.gov/cd13' },
-  'lacity:kevin de leon':             { party: 'D', url: 'https://council.lacity.gov/cd14' },
+  'lacity:ysabel jurado':             { url: 'https://council.lacity.gov/cd14' }, // D14 since Dec 2024 (defeated Kevin de León)
   'lacity:tim mcosker':               { party: 'D', url: 'https://council.lacity.gov/cd15' },
 
   // ── San Diego, CA ────────────────────────────────────────────────────────
   'sandiego:joe lacava':       { party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd1' },
-  'sandiego:jennifer campbell':{ party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd2' },
+  'sandiego:jennifer campbell':{ party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd2' }, // term-limited; leaves Dec 2026
+  'sandiego:nicole crosby':    { url: 'https://www.sandiego.gov/citycouncil/cd2' }, // D2 — won Nov 3 2026 (unofficial, per Wikipedia)
   'sandiego:stephen whitburn': { party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd3' },
-  'sandiego:henry foster':     { party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd4' },
+  'sandiego:henry foster':     { party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd4' }, // lost re-election; leaves Dec 2026
+  'sandiego:martha abraham':   { url: 'https://www.sandiego.gov/citycouncil/cd4' }, // D4 — won Nov 3 2026 (unofficial, per Wikipedia)
   'sandiego:marni von wilpert':{ party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd5' },
   'sandiego:kent lee':         { party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd6' },
   'sandiego:raul campillo':    { party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd7' },
-  'sandiego:vivian moreno':    { party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd8' },
+  'sandiego:vivian moreno':    { party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd8' }, // term-limited; leaves Dec 2026
+  'sandiego:antonio martinez': { url: 'https://www.sandiego.gov/citycouncil/cd8' }, // D8 — won Nov 3 2026 (unofficial, per Wikipedia)
   'sandiego:sean elo-rivera':  { party: 'D', url: 'https://www.sandiego.gov/citycouncil/cd9' },
 
   // ── San Francisco, CA (Board of Supervisors) ─────────────────────────────
@@ -208,9 +211,10 @@ const MEMBERS: Record<string, CouncilMemberMeta> = {
   'chicago:brendan reilly':     { party: 'D' },
   'chicago:brian hopkins':      { party: 'D' },
   'chicago:pat dowell':         { party: 'D' },
-  'chicago:sophia king':        { party: 'D' },
-  'chicago:leslie hairston':    { party: 'D' },
-  'chicago:roderick sawyer':    { party: 'D' },
+  // Wards 4, 5, 6 changed hands in May 2023 (Robinson, Yancy, Hall replaced King, Hairston, Sawyer). Next full election: Feb 2027.
+  'chicago:lamont robinson':    {}, // 4th
+  'chicago:desmon yancy':       {}, // 5th
+  'chicago:william hall':       {}, // 6th
   'chicago:michelle harris':    { party: 'D' },
   'chicago:anthony beale':      { party: 'D' },
 
@@ -221,8 +225,8 @@ const MEMBERS: Record<string, CouncilMemberMeta> = {
   'seattle:eddie lin':         { party: 'D' }, // D2 — won Nov 2025 special general, replacing Tammy Morales (resigned Jan 2025)
   'seattle:joy hollingsworth': { party: 'D' }, // D3 — Council President
   'seattle:maritza rivera':    { party: 'D' }, // D4
-  'seattle:debora juarez':     { party: 'D' }, // D5 — interim appointee (July 2025); Nilu Jenks won the Nov 3 2026 special election and takes office once it's certified (late Nov), replacing Juarez
-  'seattle:nilu jenks':        {}, // D5 — won the Nov 3 2026 special election (~58% to Julie Kang's ~41% in early returns, unofficial); party preference not stated on Wikipedia
+  // D5: Nilu Jenks won the Nov 3 2026 special election; sworn in Dec 1 2026 (term began at certification Nov 24, runs through 2027), replacing interim appointee Debora Juarez. Party preference not stated on Wikipedia.
+  'seattle:nilu jenks':        {}, // D5
   'seattle:dan strauss':       { party: 'D' }, // D6
   'seattle:bob kettle':        { party: 'D' }, // D7
   'seattle:robert kettle':     { party: 'D' }, // D7 (alternate spelling)

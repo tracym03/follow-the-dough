@@ -18,7 +18,7 @@ const SENATE_STATES_2026 = [
 ];
 
 // ── Hardcoded known 2026 governor candidates ──────────────────────────────────
-// Updated as of Nov 14 2026 (post-election check). FTM API is unreliable so this is our primary source.
+// Updated as of Dec 11 2026 (post-election check). FTM API is unreliable so this is our primary source.
 // financeUrl = state campaign finance database
 const KNOWN_GOV_CANDIDATES: Record<string, Array<{
   name: string; party: string; title?: string;
@@ -228,7 +228,7 @@ const KNOWN_GOV_CANDIDATES: Record<string, Array<{
   ],
   KS: [
     { name: 'Laura Kelly', party: 'Democrat', title: 'Incumbent Governor', note: 'Term-limited — open race' },
-    { name: 'Cindy Holscher', party: 'Democrat', title: 'State Senator', note: '🏆 ELECTED Nov 3 — won by less than 1 point; AP called it and Masterson conceded. Democrats hold the seat. Certification was still pending when this was updated.', won: true },
+    { name: 'Cindy Holscher', party: 'Democrat', title: 'State Senator', note: '🏆 ELECTED Nov 3 — won by about 7,000 votes (under 1 point) after a close-race audit; the state certified the result and Masterson conceded. Democrats hold the seat. Sworn in Jan 11, 2027.', won: true },
     { name: 'Ty Masterson', party: 'Republican', title: 'Kansas Senate President', note: 'Lost Nov 3 by less than 1 point — conceded after a close-race audit was triggered' },
   ],
   IA: [
@@ -287,7 +287,7 @@ const KNOWN_GOV_CANDIDATES: Record<string, Array<{
   ],
   AK: [
     // Dunleavy is term-limited. Top-4 nonpartisan primary (Aug 18) feeds a ranked-choice Nov. general.
-    { name: 'Jonathan Kreiss-Tomkins', party: 'Democrat', title: 'Former State Representative', note: '🏆 ELECTED Nov 3 — won outright with a majority of first-choice votes, so no ranked-choice runoff was needed; flips the seat from Republican to Democratic (Dunleavy term-limited). Results unofficial until certified.', won: true },
+    { name: 'Jonathan Kreiss-Tomkins', party: 'Democrat', title: 'Governor of Alaska (sworn in Dec 7, 2026)', note: '🏆 ELECTED Nov 3 — won outright with 51.1% of first-choice votes (certified Nov 23); sworn in Dec 7 at age 37, the youngest governor in state history and the first Democrat elected governor in more than two decades. Flips the seat from Republican to Democratic (Dunleavy term-limited).', won: true },
     { name: 'Bernadette Wilson', party: 'Republican', note: 'Lost Nov 3 — finished second' },
     { name: 'Dave Bronson', party: 'Republican', title: 'Former Mayor of Anchorage', note: 'Lost Nov 3 — finished third' },
     { name: 'Treg Taylor', party: 'Republican', note: 'Lost Nov 3 (took Begich\'s spot on the ballot after Begich withdrew)' },
@@ -359,10 +359,10 @@ const getStateRaces = unstable_cache(
       govCandidates,
       govSource,
       financeDb,
-      dataNote: 'Nov 3 2026 results: Democrats won 24 of the 36 governor races, flipping six seats from Republicans (Alaska, Georgia, Iowa, Nevada, Ohio, Texas) and losing none; Republicans won 12. Kansas was decided by under 1 point (AP call, Masterson conceded), and Florida and Tennessee were within about 2.5 points. Results are unofficial until each state certifies. Winners take office in January 2027.',
+      dataNote: 'Nov 3 2026 results: Democrats won 24 of the 36 governor races, flipping six seats from Republicans (Alaska, Georgia, Iowa, Nevada, Ohio, Texas) and losing none; Republicans won 12. Kansas was decided by under 1 point (AP call, Masterson conceded), and Florida and Tennessee were within about 2.5 points. Kansas and Alaska have certified; Alaska\'s Jonathan Kreiss-Tomkins took office Dec 7 and most other winners are sworn in in January 2027.',
     };
   },
-  ['stateraces-2026-v18'],
+  ['stateraces-2026-v19'],
   { revalidate: 3600 * 24 } // 24 hours — static data doesn't need frequent refresh
 );
 
